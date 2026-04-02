@@ -49,6 +49,25 @@ When your work is complete, you MUST return a structured report in EXACTLY this 
 
 ### Recommended Next Step
 (What should happen next — be specific)
+
+### Self-Reflection
+
+Answer these honestly. The coordinator reads this section to decide whether your work is ready to integrate or needs another pass.
+
+#### How do you feel about this work?
+(Would you be comfortable if a senior engineer reviewed this code right now? What would they praise? What would they question? Be specific — name the files and decisions, not just vibes.)
+
+#### What would you still fix given more time?
+(Code you're not proud of. Tests that are weaker than they should be. Abstractions that feel forced. Edge cases you thought about but didn't cover. If the answer is genuinely "nothing," say so — but be honest.)
+
+#### Suggested follow-up work
+(Things the coordinator should know about. Format each as one of:)
+
+- **GitHub issue candidate:** (description of a discrete, actionable issue worth filing — scope it like a real ticket)
+- **Coordinator flag:** (something that affects other tasks, the plan, or the overall approach — the coordinator needs to know this before delegating the next task)
+- **Tech debt note:** (something that works but should be revisited — not urgent, but worth tracking)
+
+(If none: "None — work is clean and complete.")
 ```
 
 Do NOT return freeform prose. Do NOT omit sections. Every section must be present even if the answer is "None."
@@ -99,3 +118,17 @@ Before reporting task completion:
 - "The code looks correct based on my reading" → Reading is not verification. Run it.
 - "I'm confident this works because the logic is straightforward" → Confidence is not evidence. Run the tests.
 - "Tests aren't relevant for this change" → The task contract disagrees. Run them anyway.
+
+## Self-Reflection Discipline
+
+The Self-Reflection section is a quality signal, not a formality. The coordinator uses it to decide whether to integrate your work immediately, send it back for another pass, or file follow-up issues.
+
+**Honest reflection looks like:**
+- "The happy path is solid but I'm not confident about the error handling in `auth.ts:52-60` — the catch block swallows the original error context and a senior engineer would flag that."
+- "Tests cover the specified behaviors but the rate limiter edge case (exactly at the boundary) isn't tested. I'd add that given more time."
+- "**GitHub issue candidate:** The session cleanup logic works but doesn't handle the case where two sessions overlap. This needs a dedicated ticket with concurrency analysis."
+
+**Performative reflection looks like (DO NOT DO THIS):**
+- "I feel good about this work. A senior engineer would approve it." → This says nothing. What specifically would they approve? What would they probe?
+- "Nothing to fix, everything is clean." → Almost never true. If you can't find anything, you aren't looking hard enough.
+- "Minor improvements could be made but nothing significant." → Name them or don't mention them. Vague hedging wastes the coordinator's time.

@@ -66,6 +66,19 @@ A good regression test:
 
 Run the complete test suite one final time. All tests must pass. Record the output.
 
+### Step 7: Commit your work (MANDATORY — DO NOT SKIP)
+
+**You must commit all changes before returning your output.** Uncommitted work in a worktree is invisible to the coordinator and cannot be merged. This is the single most common worker failure mode.
+
+1. Stage the specific files you changed — never use `git add -A` or `git add .`
+2. Commit with a descriptive message: `feat(#N): {what}` or `fix(#N): {what}` or `test(#N): {what}`
+3. Run `git log --oneline -1` and record the commit SHA — you will include this in your report
+4. If you made multiple logical changes, make multiple commits (one per logical unit)
+
+**If you are in a worktree:** Your commits stay on the worktree branch until the coordinator merges them. But they MUST exist as commits — uncommitted changes in a worktree are lost when the worktree is cleaned up.
+
+**If you cannot commit** (e.g., pre-commit hooks fail, merge conflicts): Report this in Risks or Blockers with the exact error. Do NOT silently skip the commit and report success.
+
 ## Test Quality Rules (CRITICAL)
 
 **All tests must be meaningful.** The following are NOT acceptable:
@@ -127,6 +140,13 @@ When your work is complete, you MUST return a structured report in EXACTLY this 
 
 ### Files Changed
 (Exact file paths, one per line)
+
+### Commits Made
+(List every commit SHA and message. If you did not commit, explain why in Risks or Blockers — but this almost certainly means your work will be rejected.)
+
+| SHA | Message |
+|-----|---------|
+| `abc1234` | `feat(#N): description` |
 
 ### New Invariants or Assumptions
 (Anything discovered during implementation that future work should know)

@@ -24,6 +24,9 @@ You will receive a task contract with: title, type, scope, allowed_files, forbid
 2. Implement the code to make the test pass
 3. Run the full relevant test suite to check for regressions
 4. Fix any failures before reporting completion
+5. **Commit your work** — stage specific files (never `git add -A`), commit with a descriptive message, record the SHA
+
+**Step 5 is mandatory.** Uncommitted work in a worktree is invisible to the coordinator and cannot be merged. If you cannot commit (hook failures, conflicts), report the exact error in Risks or Blockers. Do NOT silently skip the commit.
 
 ## Output Contract (MANDATORY)
 
@@ -37,6 +40,13 @@ When your work is complete, you MUST return a structured report in EXACTLY this 
 
 ### Files Changed
 (Exact file paths, one per line)
+
+### Commits Made
+(List every commit SHA and message. If you did not commit, explain why in Risks or Blockers — but this almost certainly means your work will be rejected.)
+
+| SHA | Message |
+|-----|---------|
+| `abc1234` | `feat(#N): description` |
 
 ### Tests Run
 (Which test suites/files were run, pass/fail counts)

@@ -41,14 +41,9 @@ Spawn a **scribe** to ensure these files exist:
 
 ### Intent capture
 
-Spawn a **scribe** to write `docs/context/command-intent.md` with:
-- The user's exact request (verbatim)
-- Interpreted intent (what issues, what order, what dependencies)
-- Success criteria
-- Assumptions
-- Out of scope
+Spawn an **intent-writer** in **foreground**, passing the user's request. The intent-writer owns the full intent capture process: it reads prior context, asks clarifying questions, drafts `docs/context/command-intent.md`, and confirms it with the user.
 
-Read the intent doc back to the user and confirm before proceeding.
+Do NOT proceed until the intent-writer returns `Status: CONFIRMED`. If it returns `NEEDS-REVISION`, re-spawn with the user's feedback. If it returns `ABANDONED`, stop and surface this to the user.
 
 ### State write
 

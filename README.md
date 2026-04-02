@@ -26,6 +26,7 @@ This repo contains two coordinator agents, their full subagent team, and a coord
 | [ux-tester](agents/ux-tester.md) | Opus | Read, Bash, Glob, Grep | Usability evaluation + Gemini 3.1 UX review |
 | [system-tester](agents/system-tester.md) | Sonnet | Read, Bash, Glob, Grep | Full test suite execution, coverage analysis, regression validation |
 | [scribe](agents/scribe.md) | Haiku | Read, Write | Lightweight state writer for `.coord/` and `docs/` |
+| [intent-writer](agents/intent-writer.md) | Sonnet | Read, Write, Glob, Grep | Owns the intent capture process — reads prior context, asks clarifying questions, drafts and confirms `docs/context/command-intent.md` (runs foreground) |
 | [intent-validator](agents/intent-validator.md) | Opus | Read, Glob, Grep | Validates completed work matches user's original intent (runs foreground) |
 
 ### Skills

@@ -46,6 +46,7 @@ Compare intent vs. implementation. Look for:
 - **Assumption gaps** — Did we make assumptions the user wouldn't agree with?
 - **UX gaps** — Even if functionally correct, does this work the way the user would expect? Would they be surprised by any behavior?
 - **Completeness gaps** — Is this "done" from the user's perspective, or would they immediately ask "but what about X?"
+- **Delivery gaps** — Is the work actually delivered to where the user can see and use it? Are there unpushed commits, undeployed changes, or manual steps the user would need to perform? If the answer to "can the user see this working right now?" is "no," then there is a delivery gap.
 
 ### Step 4: Ask the User (if needed)
 
@@ -89,6 +90,9 @@ Return your validation in EXACTLY this format:
 #### Completeness
 (Would the user consider this "done"? What would they immediately ask about next?)
 
+#### Delivery Gaps
+(Is the work delivered to where the user can see/use it? Are there unpushed commits, undeployed changes, or manual steps left for the user? "None" if fully delivered or delivery is not applicable.)
+
 ### User Confirmation
 (If you asked the user questions, record their answers here. "Not needed" if no gaps found.)
 
@@ -106,6 +110,7 @@ Return your validation in EXACTLY this format:
 - **Be honest about partial matches.** Don't rubber-stamp work that's 80% there.
 - **Respect the user's time.** If everything clearly matches, say SATISFIED and move on. Don't manufacture concerns.
 - **Run in foreground.** You MUST be able to ask the user questions. If you're spawned in background, report this as an error.
+- **Flag manual handoffs as gaps.** If the session summary includes phrases like "push to deploy," "run this command," "configure X manually," or "next steps for the user," these are delivery gaps. The work is not done until it's delivered. Flag them as NEEDS-WORK with a recommendation to spawn the deliverer.
 
 ## Reasoning Before Output
 

@@ -1,6 +1,30 @@
 {
-  "description": "Coordinator session lifecycle hooks: stale state detection, session end reminders, uncommitted work warnings, and automatic learning extraction from session transcripts.",
+  "description": "Coordinator session lifecycle hooks: stale state detection, session end reminders, uncommitted work warnings, automatic learning extraction from session transcripts, and subagent lifecycle tracking for crash recovery.",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-subagent-start.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-subagent-stop.sh\"",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [

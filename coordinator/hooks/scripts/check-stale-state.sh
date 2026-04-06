@@ -61,6 +61,32 @@ if [[ -f "$TASK_LEDGER" ]]; then
     fi
 fi
 
+# Check .coord/inflight/ for agents that were in-progress during a crash
+INFLIGHT_DIR="${REPO_ROOT}/.coord/inflight"
+if [[ -d "$INFLIGHT_DIR" ]] && command -v jq &>/dev/null; then
+    inflight_starting=()
+    for f in "${INFLIGHT_DIR}"/*.json; do
+        [[ -f "$f" ]] || continue
+        [[ "$f" == *history* ]] && continue
+        f_status=$(jq -r '.status // ""' "$f" 2>/dev/null || true)
+        if [[ "$f_status" == "starting" ]]; then
+            f_id=$(jq -r '.agent_id // "unknown"' "$f" 2>/dev/null || true)
+            f_desc=$(jq -r '.description // ""' "$f" 2>/dev/null || true)
+            inflight_starting+=("${f_id}: ${f_desc}")
+        fi
+    done
+    if (( ${#inflight_starting[@]} > 0 )); then
+        count=${#inflight_starting[@]}
+        warnings+=("${count} subagent(s) were in-flight at last shutdown (possible crash)")
+        detail_line="Interrupted subagents found in .coord/inflight/ (status: starting):"
+        for entry in "${inflight_starting[@]}"; do
+            detail_line+=" | ${entry}"
+        done
+        detail_line+=" — These agents were interrupted by an unexpected shutdown. Re-read their prompts to understand what was in progress and decide whether to resume or restart."
+        details+=("$detail_line")
+    fi
+fi
+
 # Confirm gh CLI works and repo has a remote (only if .coord/ exists at all)
 gh_status=""
 if [[ -d "${REPO_ROOT}/.coord" ]]; then
